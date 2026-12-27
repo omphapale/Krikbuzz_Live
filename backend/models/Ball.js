@@ -12,6 +12,11 @@ const ballSchema = new mongoose.Schema(
       type: Number,
       required: true
     },
+      inningsCycle: {
+      type: Number,
+      required: true,
+      default: 1
+    },
     seq: {
       type: Number,
       required: true
@@ -44,6 +49,15 @@ const ballSchema = new mongoose.Schema(
     isLegal: {
       type: Boolean,
       default: true
+    },
+    commentary: {
+      type: String,
+      default: ""
+    },
+    commentaryStatus: {
+      type: String,
+      enum: ["pending", "generated", "fallback", "failed"],
+      default: "pending"
     }
   },
   { timestamps: true }
