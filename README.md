@@ -1,4 +1,4 @@
-# Krikbuzz Live
+# Krikbuzz Live 🏏🏏
 
 A real-time cricket match centre built with **React, Vite, Node.js,
 Express, MongoDB, WebSocket (`ws`) and Gemini AI**.
@@ -9,59 +9,25 @@ commentary, and "Ask the Match".
 
 ## Features and status
 
-  ---------------------------------------------------------------------------------
-  Feature                 Status                  Notes
-  ----------------------- ----------------------- ---------------------------------
-  Health check            Implemented             `GET /api/health`
+ ## Feature Implementation Status
 
-  Fan signup and login    Implemented             JWT bearer authentication;
-                                                  passwords hashed with bcrypt
-
-  Fan/admin roles         Implemented             Public signup always creates a
-                                                  `fan`; admin role is assigned
-                                                  manually
-
-  Live match simulator    Implemented             Demo match ID: `demo`; generates
-                                                  deliveries continuously
-
-  Scoreboard              Implemented             Runs, wickets, legal-ball overs,
-                                                  run rate and innings
-
-  Ball persistence and    Implemented             Each delivery is stored with an
-  sequence                                        increasing `seq`
-
-  WebSocket live feed     Implemented             `/ws?matchId=<id>&since=<seq>`;
-                                                  missed balls replay in sequence
-
-  Predictions             Implemented             One prediction per fan/over;
-                                                  exact bucket = 10 points,
-                                                  adjacent bucket = 3
-
-  Leaderboard             Implemented             Aggregated prediction points
-
-  Fan chat                Implemented             Authenticated fan chat, 5
-                                                  messages per 10 seconds per user,
-                                                  AI moderation
-
-  AI commentary           Implemented with        Commentary is stored for every
-                          fallback                ball; AI generation is sampled to
-                                                  limit API usage
-
-  Ask the Match           Implemented with limits Answers from stored match data;
-                                                  unsupported player statistics and
-                                                  winner predictions are refused
-
-  Responsive frontend     Implemented             React UI with live match,
-                                                  predictions, chat and Q&A
-
-  Redis / multi-instance  Not implemented         Simulator queue, WebSocket client
-  coordination                                    registry and rate limiter are
-                                                  process-local
-
-  Historical chat         Not implemented         New chat is broadcast live; no
-  retrieval                                       chat-history endpoint is
-                                                  currently exposed
-  ---------------------------------------------------------------------------------
+| Feature | Status | Notes |
+|---|---|---|
+| Health check | Implemented | `GET /api/health` |
+| Fan signup and login | Implemented | JWT bearer authentication; passwords hashed with bcrypt |
+| Fan/admin roles | Implemented | Public signup always creates a `fan`; admin role is assigned manually |
+| Live match simulator | Implemented | Demo match ID: `demo`; generates deliveries continuously |
+| Scoreboard | Implemented | Runs, wickets, legal-ball overs, run rate and innings |
+| Ball persistence and sequence | Implemented | Each delivery is stored with an increasing `seq` |
+| WebSocket live feed | Implemented | `/ws?matchId=<id>&since=<seq>`; missed balls replay in sequence |
+| Predictions | Implemented | One prediction per fan/over; exact bucket = 10 points, adjacent bucket = 3 |
+| Leaderboard | Implemented | Aggregated prediction points |
+| Fan chat | Implemented | Authenticated fan chat, 5 messages per 10 seconds per user, AI moderation |
+| AI commentary | Implemented with fallback | Commentary is stored for every ball; AI generation is sampled to limit API usage |
+| Ask the Match | Implemented with limits | Answers from stored match data; unsupported player statistics and winner predictions are refused |
+| Responsive frontend | Implemented | React UI with live match, predictions, chat and Q&A |
+| Redis / multi-instance coordination | Not implemented | Simulator queue, WebSocket client registry and rate limiter are process-local |
+| Historical chat retrieval | Not implemented | New chat is broadcast live; no chat-history endpoint is currently exposed |
 
 ## Tech stack
 
