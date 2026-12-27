@@ -32,6 +32,10 @@ const matchSchema = new mongoose.Schema(
       type: Number,
       default: 1
     },
+      inningsCycle: {
+      type: Number,
+      default: 1
+    },
     battingTeam: {
       type: String
     },
