@@ -272,50 +272,13 @@ delivery.
 -   [ ] Ask the Match can answer a supported question such as "What is
     the current score?"
 
-## AI usage log
+## AI Usage Log
 
-  -------------------------------------------------------------------------
-  Area                    AI use                    Guardrails / current
-                                                    behavior
-  ----------------------- ------------------------- -----------------------
-  Ball commentary         Gemini model              Commentary is based on
-                          `gemini-3.5-flash-lite`   ball data. AI
-                          through `@google/genai`   generation is sampled
-                                                    (currently every fourth
-                                                    sequence) to reduce
-                                                    quota usage;
-                                                    deterministic fallback
-                                                    commentary is used for
-                                                    other balls or when AI
-                                                    generation fails.
-                                                    Commentary is stored
-                                                    with the ball and
-                                                    broadcast separately.
-
-  Chat moderation         Gemini model              Message is moderated
-                          `gemini-3.5-flash-lite`   before it is saved and
-                                                    broadcast. Rejected
-                                                    messages return HTTP
-                                                    `422`. If moderation
-                                                    service is unavailable,
-                                                    the current
-                                                    implementation fails
-                                                    closed and returns a
-                                                    service error rather
-                                                    than silently accepting
-                                                    the message.
-
-  Ask the Match           Gemini model              The controller computes
-                          `gemini-3.5-flash-lite`   facts from stored
-                          plus server-computed      match/ball data and
-                          match facts               handles some questions
-                                                    deterministically.
-                                                    Unsupported
-                                                    player-level statistics
-                                                    and winner-prediction
-                                                    questions are refused
-                                                    rather than fabricated.
-  -------------------------------------------------------------------------
+| Area | AI Use | Guardrails / Current Behavior |
+|---|---|---|
+| **Ball Commentary** | Gemini model `gemini-3.5-flash-lite` through `@google/genai`. | Commentary is based on ball data. AI generation is sampled (currently every fourth sequence) to reduce quota usage. Deterministic fallback commentary is used for other balls or when AI generation fails. Commentary is stored with the ball and broadcast separately. |
+| **Chat Moderation** | Gemini model `gemini-3.5-flash-lite`. | Messages are moderated before being saved and broadcast. Rejected messages return HTTP `422`. If the moderation service is unavailable, the implementation fails closed and returns a service error rather than silently accepting the message. |
+| **Ask the Match** | Gemini model `gemini-3.5-flash-lite` plus server-computed match facts. | The controller computes facts from stored match/ball data and handles some questions deterministically. Unsupported player-level statistics and winner-prediction questions are refused rather than fabricated. |
 
 AI availability depends on the Gemini API key, model availability and
 project quota. Commentary has a deterministic fallback; moderation and
