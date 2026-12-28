@@ -207,35 +207,20 @@ login response/token.
 **Do not use the example email as a real credential.** Do not publish
 real passwords or API keys in this README.
 
-## Required API endpoints
+## Required API Endpoints
 
-  --------------------------------------------------------------------------------------------------
-  Method                  Endpoint                               Purpose
-  ----------------------- -------------------------------------- -----------------------------------
-  `GET`                   `/api/health`                          Health check
-
-  `POST`                  `/api/auth/signup`                     Create a fan account; body:
-                                                                 `{ "email", "password", "name" }`
-
-  `POST`                  `/api/auth/login`                      Login; body:
-                                                                 `{ "email", "password" }`
-
-  `GET`                   `/api/matches`                         List matches
-
-  `GET`                   `/api/matches/:id/balls?since=<seq>`   Fetch balls after a sequence number
-
-  `POST`                  `/api/matches/:id/predictions`         Submit a prediction; body:
-                                                                 `{ "innings", "over", "bucket" }`
-
-  `GET`                   `/api/matches/:id/leaderboard`         Get prediction leaderboard
-
-  `POST`                  `/api/matches/:id/chat`                Send fan chat; body: `{ "text" }`
-
-  `POST`                  `/api/matches/:id/ask`                 Ask a match question; body:
-                                                                 `{ "question" }`
-
-  `POST`                  `/api/matches/:id/simulate`            Admin-only simulator control
-  --------------------------------------------------------------------------------------------------
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Health check |
+| `POST` | `/api/auth/signup` | Create a fan account. **Body:** `{ "email", "password", "name" }` |
+| `POST` | `/api/auth/login` | Authenticate a fan account. **Body:** `{ "email", "password" }` |
+| `GET` | `/api/matches` | List available matches |
+| `GET` | `/api/matches/:id/balls?since=<seq>` | Fetch balls after a specified sequence number |
+| `POST` | `/api/matches/:id/predictions` | Submit a match prediction. **Body:** `{ "innings", "over", "bucket" }` |
+| `GET` | `/api/matches/:id/leaderboard` | Get the prediction leaderboard |
+| `POST` | `/api/matches/:id/chat` | Send a fan chat message. **Body:** `{ "text" }` |
+| `POST` | `/api/matches/:id/ask` | Ask a question about the match. **Body:** `{ "question" }` |
+| `POST` | `/api/matches/:id/simulate` | Admin-only match simulator control |
 
 Use `Authorization: Bearer <token>` for protected endpoints. The
 prediction bucket must be one of `0-5`, `6-10`, or `11+`. The demo match
